@@ -1,0 +1,32 @@
+name: DomoSync
+version: 0.1.2
+slug: domosync
+description: Automatizaciones de la casa, simples y locales.
+arch:
+- aarch64
+- amd64
+init: true
+startup: application
+boot: auto
+homeassistant_api: true
+watchdog: http://[HOST]:[PORT:8000]/salud
+webui: http://[HOST]:[PORT:8000]/
+map:
+- ssl:ro
+ports:
+  8000/tcp: 8000
+  8443/tcp: 443
+ports_description:
+  8000/tcp: App de DomoSync por http (red de la casa)
+  8443/tcp: App de DomoSync por https (red de la casa; solo con certificado)
+options:
+  zigbee: z2m
+  modo_laboratorio: false
+  dominio: ''
+  codigo_de_vinculacion: ''
+schema:
+  zigbee: list(zha|z2m)
+  modo_laboratorio: bool
+  dominio: str?
+  codigo_de_vinculacion: str?
+image: registry.gitlab.com/domosync-tech/imagenes/{arch}-domosync
